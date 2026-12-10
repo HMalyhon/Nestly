@@ -184,7 +184,6 @@ export function App(): ReactElement {
         sx={{
           ...visuallyHidden,
           '&:focus': {
-            clip: 'auto',
             clipPath: 'none',
             position: 'fixed',
             top: 8,
