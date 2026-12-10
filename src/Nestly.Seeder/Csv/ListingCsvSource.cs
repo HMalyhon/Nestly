@@ -1,6 +1,4 @@
-using System.Globalization;
 using System.IO.Compression;
-using System.Text;
 using CsvHelper;
 using Nestly.Domain;
 using Nestly.Seeder.Cleaning;
@@ -29,8 +27,7 @@ internal sealed class ListingCsvSource
 
         using var file = File.OpenRead(path);
         using var gzip = new GZipStream(file, CompressionMode.Decompress);
-        using var text = new StreamReader(gzip, Encoding.UTF8);
-        using var csv = new CsvReader(text, CultureInfo.InvariantCulture);
+        using var csv = CsvReader.Create(gzip);
 
         var yielded = 0;
 

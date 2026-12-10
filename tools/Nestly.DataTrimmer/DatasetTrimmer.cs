@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.IO.Compression;
-using System.Text;
 using CsvHelper;
 
 namespace Nestly.DataTrimmer;
@@ -104,31 +103,27 @@ internal static class DatasetTrimmer
 
         using var file = File.OpenRead(rawPath);
         using var gzip = new GZipStream(file, CompressionMode.Decompress);
-        using var text = new StreamReader(gzip, Encoding.UTF8);
-        using var csv = new CsvReader(text, CultureInfo.InvariantCulture);
-
-        csv.Read();
-        csv.ReadHeader();
+        using var csv = CsvReader.Create(gzip);
 
         while (csv.Read())
         {
             read++;
 
-            if (Array.Exists(Required, column => string.IsNullOrWhiteSpace(csv.GetField(column))))
+            if (Array.Exists(Required, column => string.IsNullOrWhiteSpace(csv.GetString(column))))
             {
                 continue;
             }
 
             complete++;
 
-            if (!TryParsePrice(csv.GetField("price"), out var price) ||
+            if (!TryParsePrice(csv.GetString("price"), out var price) ||
                 price < options.MinPricePerNight ||
                 price > options.MaxPricePerNight)
             {
                 continue;
             }
 
-            var values = Array.ConvertAll(Columns, column => csv.GetField(column) ?? string.Empty);
+            var values = Array.ConvertAll(Columns, column => csv.GetString(column));
             eligible.Add((long.Parse(values[0], CultureInfo.InvariantCulture), values));
         }
 
@@ -165,24 +160,13 @@ internal static class DatasetTrimmer
     {
         using var file = File.Create(outPath);
         using var gzip = new GZipStream(file, CompressionLevel.SmallestSize);
-        using var text = new StreamWriter(gzip, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-        using var csv = new CsvWriter(text, CultureInfo.InvariantCulture);
+        using var csv = CsvWriter.Create(gzip);
 
-        foreach (var column in Columns)
-        {
-            csv.WriteField(column);
-        }
-
-        csv.NextRecord();
+        csv.WriteHeader(Columns);
 
         foreach (var row in rows)
         {
-            foreach (var value in row.Values)
-            {
-                csv.WriteField(value);
-            }
-
-            csv.NextRecord();
+            csv.WriteRecord(row.Values);
         }
     }
 }

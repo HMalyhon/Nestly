@@ -1,4 +1,4 @@
-using CsvHelper.Configuration.Attributes;
+using CsvHelper;
 
 namespace Nestly.Seeder.Csv;
 
@@ -10,56 +10,57 @@ namespace Nestly.Seeder.Csv;
 /// step -- and that a change to the upstream column names shows up as a compile error in one
 /// file rather than as silently empty fields spread across the seeder.
 /// </remarks>
-internal sealed record ListingCsvRow
+[CsvRecord]
+internal sealed partial record ListingCsvRow
 {
-    [Name("id")]
+    [CsvColumn("id")]
     public string Id { get; init; } = string.Empty;
 
-    [Name("name")]
+    [CsvColumn("name")]
     public string Name { get; init; } = string.Empty;
 
-    [Name("description")]
+    [CsvColumn("description")]
     public string Description { get; init; } = string.Empty;
 
-    [Name("neighbourhood_cleansed")]
+    [CsvColumn("neighbourhood_cleansed")]
     public string Neighborhood { get; init; } = string.Empty;
 
-    [Name("neighbourhood_group_cleansed")]
+    [CsvColumn("neighbourhood_group_cleansed")]
     public string Borough { get; init; } = string.Empty;
 
-    [Name("latitude")]
+    [CsvColumn("latitude")]
     public string Latitude { get; init; } = string.Empty;
 
-    [Name("longitude")]
+    [CsvColumn("longitude")]
     public string Longitude { get; init; } = string.Empty;
 
-    [Name("property_type")]
+    [CsvColumn("property_type")]
     public string PropertyType { get; init; } = string.Empty;
 
-    [Name("room_type")]
+    [CsvColumn("room_type")]
     public string RoomType { get; init; } = string.Empty;
 
-    [Name("accommodates")]
+    [CsvColumn("accommodates")]
     public string Accommodates { get; init; } = string.Empty;
 
-    [Name("bathrooms_text")]
+    [CsvColumn("bathrooms_text")]
     public string BathroomsText { get; init; } = string.Empty;
 
-    [Name("bedrooms")]
+    [CsvColumn("bedrooms")]
     public string Bedrooms { get; init; } = string.Empty;
 
-    [Name("amenities")]
+    [CsvColumn("amenities")]
     public string Amenities { get; init; } = string.Empty;
 
-    [Name("price")]
+    [CsvColumn("price")]
     public string Price { get; init; } = string.Empty;
 
-    [Name("minimum_nights")]
+    [CsvColumn("minimum_nights")]
     public string MinimumNights { get; init; } = string.Empty;
 
-    [Name("review_scores_rating")]
+    [CsvColumn("review_scores_rating")]
     public string ReviewScore { get; init; } = string.Empty;
 
-    [Name("last_review")]
+    [CsvColumn("last_review")]
     public string LastReview { get; init; } = string.Empty;
 }
